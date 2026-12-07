@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Interactive solar array mapping by RJ Michael." />
+    <title>Solar Array Mapping | RJ Michael</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="project-detail-page">
+    <div class="page-shell">
+      <header class="site-header" data-project-header></header>
+      <main id="top">
+        <section class="project-detail-hero">
+          <p class="project-tag">Visualization</p>
+          <h1>Interactive Solar Array Mapping</h1>
+          <p>Folium-based mapping layers that make distributed solar patterns easier to explore and communicate to technical and non-technical audiences.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="index.html#projects">Back to projects</a>
+            <a class="button button-secondary" href="#mapping-modes">Jump to map examples</a>
+            <a class="button button-secondary" href="#materials">Jump to slides</a>
+          </div>
+          <p class="repository-note"><strong>Repository:</strong> Private. Code is available upon request.</p>
+        </section>
+
+        <dl class="project-facts" aria-label="Project details">
+          <div><dt>Timeframe</dt><dd>Summer 2025 · ACEP / GVEA</dd></div>
+          <div><dt>Role</dt><dd>Data Science Intern</dd></div>
+          <div><dt>Focus</dt><dd>Geospatial visualization</dd></div>
+        </dl>
+
+        <section class="section project-text-section">
+          <h2>Project Goal</h2>
+          <p>
+            A list of solar array locations is difficult to interpret on its own. This project turns
+            those locations into interactive map layers so users can move from a statewide pattern
+            to a specific area or installation without needing to work directly with the source data.
+          </p>
+          <p>
+            The goal was to give both technical and non-technical audiences several useful ways to
+            explore the same dataset: individual points for detail, clusters for density, heat maps
+            for concentration, and dual views for comparison.
+          </p>
+        </section>
+
+        <section class="section">
+          <div class="section-heading"><h2>Data &amp; Map Design</h2></div>
+          <div class="project-text-section project-text-section-compact">
+            <p>The mapping workflow translates installation data into interactive layers so geographic patterns can be examined without requiring direct access to the underlying dataset. Folium was used to create point, heat, cluster, and dual-view modes for different levels of analysis.</p>
+            <p>Each mode answers a different question: where is an individual installation, where are installations concentrated, and how do two views of the same geography compare? Together, the maps turn a large set of records into a practical exploration tool.</p>
+          </div>
+        </section>
+
+        <section class="section" id="mapping-modes">
+          <div class="section-heading"><h2>Mapping Modes</h2></div>
+          <div class="project-text-section project-text-section-compact">
+            <p>These examples show how the same solar array data can be presented at different levels of detail, from individual locations to regional patterns and side-by-side comparisons.</p>
+          </div>
+          <div class="community-carousel results-carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Solar array mapping examples">
+            <div class="community-carousel-stage">
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/solar_array_map/1_points.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/solar_array_map/1_points.png" alt="Point map showing individual distributed solar array locations." loading="lazy" />
+                </a>
+                <figcaption>Point view: each marker represents an individual solar array location.</figcaption>
+              </figure>
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/solar_array_map/2_points_zoomed.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/solar_array_map/2_points_zoomed.png" alt="Zoomed point map showing solar array locations in a local area." loading="lazy" />
+                </a>
+                <figcaption>Zoomed point view: local detail supports closer geographic inspection.</figcaption>
+              </figure>
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/solar_array_map/3_points_info.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/solar_array_map/3_points_info.png" alt="Point map with information displayed for a selected solar array." loading="lazy" />
+                </a>
+                <figcaption>Point information: selecting a marker exposes location-level details.</figcaption>
+              </figure>
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/solar_array_map/4_cluster.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/solar_array_map/4_cluster.png" alt="Cluster map grouping nearby distributed solar array locations." loading="lazy" />
+                </a>
+                <figcaption>Cluster view: nearby installations are grouped to reduce visual clutter.</figcaption>
+              </figure>
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/solar_array_map/5_cluster_zoomed.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/solar_array_map/5_cluster_zoomed.png" alt="Zoomed cluster map showing grouped solar arrays in a local area." loading="lazy" />
+                </a>
+                <figcaption>Zoomed cluster view: density remains readable at a smaller geographic scale.</figcaption>
+              </figure>
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/solar_array_map/6_cluster_info.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/solar_array_map/6_cluster_info.png" alt="Cluster map with details for a selected group of solar array locations." loading="lazy" />
+                </a>
+                <figcaption>Cluster information: grouped markers reveal details as users drill down.</figcaption>
+              </figure>
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/solar_array_map/8_thermal.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/solar_array_map/8_thermal.png" alt="Thermal map visualization of distributed solar panel locations." loading="lazy" />
+                </a>
+                <figcaption>Thermal overview: color intensity summarizes broader installation concentrations.</figcaption>
+              </figure>
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/solar_array_map/9_thermal_zoomed.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/solar_array_map/9_thermal_zoomed.png" alt="Zoomed thermal map visualization of distributed solar panel locations." loading="lazy" />
+                </a>
+                <figcaption>Zoomed thermal view: a closer view of areas where installations are more concentrated.</figcaption>
+              </figure>
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/solar_array_map/10_dual.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/solar_array_map/10_dual.png" alt="Dual map view comparing two distributed solar visualization layers." loading="lazy" />
+                </a>
+                <figcaption>Dual view: two map modes can be compared side by side.</figcaption>
+              </figure>
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/solar_array_map/11_dual_zoomed.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/solar_array_map/11_dual_zoomed.png" alt="Zoomed dual map view of distributed solar array locations." loading="lazy" />
+                </a>
+                <figcaption>Zoomed dual view: contrasting layers help identify local distribution patterns.</figcaption>
+              </figure>
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/solar_array_map/12_dual_info.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/solar_array_map/12_dual_info.png" alt="Dual map view with information displayed for a selected solar array area." loading="lazy" />
+                </a>
+                <figcaption>Dual-view information: comparison remains available while examining local details.</figcaption>
+              </figure>
+            </div>
+            <p class="carousel-position" data-carousel-position role="status" hidden></p>
+            <div class="carousel-controls" data-carousel-controls hidden>
+              <button class="carousel-button" type="button" data-carousel-prev aria-label="Previous mapping example">&larr;</button>
+              <div class="carousel-dots" role="group" aria-label="Select mapping example">
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Mapping example 1"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Mapping example 2"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Mapping example 3"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Mapping example 4"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Mapping example 5"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Mapping example 6"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Mapping example 7"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Mapping example 8"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Mapping example 9"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Mapping example 10"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Mapping example 11"></button>
+              </div>
+              <button class="carousel-button" type="button" data-carousel-next aria-label="Next mapping example">&rarr;</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section project-text-section">
+          <h2>Practical Use &amp; Next Steps</h2>
+          <p>
+            The maps can support conversations about where distributed solar is already present,
+            where installations are concentrated, and which areas may warrant more detailed study.
+            They also provide a reusable visual layer for pairing location data with forecasting,
+            load, or demographic information.
+          </p>
+          <p>
+            Future work could add filtering by system size or installation date, connect the maps to
+            live data updates, and give users a way to compare geographic patterns with projected
+            solar generation and utility demand.
+          </p>
+        </section>
+        <section class="section" id="materials">
+          <div class="section-heading"><h2>Presentation Materials</h2></div>
+          <div class="project-text-section project-text-section-compact">
+            <p>The mapping work is included in my 2025 ACEP final presentation alongside solar forecasting and duck curve analysis.</p>
+          </div>
+          <ul class="project-resources">
+            <li>
+              <article class="project-resource">
+                <h3>2025 ACEP Final Presentation</h3>
+                <p>Solar forecasting, duck curve analysis, and solar array mapping.</p>
+                <span class="project-resource-meta">28 slides · PowerPoint · 19.9 MB</span>
+                <p><a class="project-resource-action" href="assets/slides/final_presentation/Data_Science_RJ_Michael-ACEP_Final_Presentation.pptx" download>Download PowerPoint &darr;</a></p>
+                <details class="project-slide-preview" data-slide-preview>
+                  <summary>View slides</summary>
+                  <p><a href="assets/slides/final_presentation/Data_Science_RJ_Michael-ACEP_Final_Presentation.pdf" target="_blank" rel="noopener">Open PDF in a new tab</a></p>
+                  <template>
+                    <iframe src="assets/slides/final_presentation/Data_Science_RJ_Michael-ACEP_Final_Presentation.pdf" title="2025 ACEP Final Presentation slides" loading="lazy"></iframe>
+                  </template>
+                </details>
+              </article>
+            </li>
+          </ul>
+        </section>
+      </main>
+      <footer class="site-footer"><a class="back-to-top" href="#top">Back to top &uarr;</a><p>© <span id="year"></span> RJ Michael II</p></footer>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

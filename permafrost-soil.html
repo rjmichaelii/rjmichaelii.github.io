@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A graduate research project testing whether machine learning can estimate soil heat capacity from published measurements relevant to cold-regions and permafrost modeling." />
+    <title>Soil Thermal Properties &amp; Permafrost | RJ Michael</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="project-detail-page">
+    <div class="page-shell">
+      <header class="site-header" data-project-header></header>
+      <main id="top">
+        <section class="project-detail-hero">
+          <p class="project-tag">Environmental Data Science</p>
+          <h1>Soil Thermal Properties &amp; Permafrost</h1>
+          <p>A graduate research project testing whether machine learning can estimate soil heat capacity from published measurements relevant to cold-regions and permafrost modeling.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="index.html#projects">Back to projects</a>
+            <a class="button button-secondary" href="#findings">Jump to findings</a>
+            <a class="button button-secondary" href="#report">Jump to report</a>
+            <a class="button button-secondary" href="https://github.com/rjmichaelii/CSCE-698-Individual-Research" target="_blank" rel="noopener">View repository</a>
+          </div>
+        </section>
+        <dl class="project-facts" aria-label="Project details">
+          <div><dt>Timeframe</dt><dd>Spring 2026 · UAA</dd></div>
+          <div><dt>Role</dt><dd>Individual graduate project</dd></div>
+          <div><dt>Focus</dt><dd>Soil heat-capacity modeling</dd></div>
+        </dl>
+        <section class="section project-text-section">
+          <h2>Project Goal</h2>
+          <p>For my spring 2026 CSCE 698 project at the University of Alaska Anchorage, I investigated whether machine learning could estimate soil heat capacity from datasets assembled from published studies. These thermal properties help describe how soil stores heat, making them relevant to permafrost and freeze-thaw modeling.</p>
+          <p>The central question was whether a model could do more than fit one study’s measurements: could it also make useful predictions for an entirely different literature source?</p>
+        </section>
+        <section class="section">
+          <div class="section-heading"><h2>Data &amp; Modeling Approach</h2></div>
+          <figure class="detail-image">
+            <img src="assets/projects/individual_research/soil-research-workflow.svg" alt="Workflow from published soil measurements through target separation and unit standardization to validation within and across studies." loading="lazy" />
+            <figcaption>Project workflow: harmonize literature data, keep physical targets separate, and test generalization across sources.</figcaption>
+          </figure>
+          <div class="project-text-section">
+            <p>I organized the literature-derived measurements into three separate tracks: moisture-based specific heat, volumetric heat capacity, and temperature-dependent specific heat. Keeping these targets separate avoided pooling physically different quantities into one prediction problem.</p>
+          <p>Data preparation standardized units and preserved metadata such as soil class, source, and whether moisture content was reported by mass or volume. I compared Ridge Regression and Random Forest Regression using scikit-learn pipelines.</p>
+          <p>Within-source KFold validation tested interpolation within a study. GroupKFold validation held out entire literature sources to test transfer to measurements from unseen studies.</p>
+          </div>
+        </section>
+        <section class="section project-text-section" id="findings">
+          <h2>Key Findings</h2>
+          <p>The biggest result was the gap between fitting a source and transferring across sources. The primary moisture-based model reached a reported within-source R-squared of 0.977, but grouped validation across literature sources produced strongly negative R-squared values.</p>
+          <p>Strong results within a study therefore did not demonstrate reliable performance on another study. Differences in experimental methods, soil composition, thermal conditions, and moisture definitions remained important obstacles, even after cleaning and standardizing the available data.</p>
+        </section>
+        <section class="section project-text-section">
+          <h2>Lessons &amp; Next Steps</h2>
+          <p>The project highlighted the importance of physical definitions and validation design. Increasing model complexity would not, by itself, resolve mismatched measurements or missing information about the soils and experiments.</p>
+          <p>Future work could add better soil descriptors, more consistent measurements, and additional independent sources. Until cross-source performance improves, the results support source-specific estimation rather than a broadly transferable soil-property model.</p>
+        </section>
+        <section class="section" id="report">
+          <div class="section-heading"><h2>Research Report</h2></div>
+          <article class="project-resource">
+            <h3>CSCE 698 Final Deliverable</h3>
+            <p>The report documents the soil heat-capacity datasets, model comparisons, and validation within and across studies.</p>
+            <span class="project-resource-meta">25 pages · PDF</span>
+            <p><a class="project-resource-action" href="assets/projects/individual_research/CSCE_698_final_deliverable.pdf" download>Download report &darr;</a></p>
+            <details class="project-slide-preview" data-slide-preview>
+              <summary>View report</summary>
+              <p><a href="assets/projects/individual_research/CSCE_698_final_deliverable.pdf" target="_blank" rel="noopener">Open PDF in a new tab</a></p>
+              <template>
+                <iframe src="assets/projects/individual_research/CSCE_698_final_deliverable.pdf" title="Soil Thermal Properties and Permafrost final report" loading="lazy"></iframe>
+              </template>
+            </details>
+          </article>
+        </section>
+        <p class="project-thumbnail-credit">Project thumbnail photo by Ben Jones. Published by the National Center for Ecological Analysis and Synthesis on March 24, 2026. <a href="https://www.nceas.ucsb.edu/news/beneath-frozen-surface-how-ai-uncovering-secrets-permafrost">Beneath the Frozen Surface: How AI Is Uncovering the Secrets of Permafrost</a>.</p>
+      </main>
+      <footer class="site-footer"><a class="back-to-top" href="#top">Back to top &uarr;</a><p>© <span id="year"></span> RJ Michael II</p></footer>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="RJ Michael's graduate project estimating used-car prices with a Keras model served through Flask on AWS EC2." />
+    <title>Used Car Price Predictor | RJ Michael</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="project-detail-page">
+    <div class="page-shell">
+      <header class="site-header" data-project-header></header>
+      <main id="top">
+        <section class="project-detail-hero">
+          <p class="project-tag">Applied Machine Learning</p>
+          <h1>Used Car Price Predictor</h1>
+          <p>For my ES 603 graduate final, I built and demonstrated a used-car price predictor, from preparing the data and training a neural network to serving predictions through Flask on AWS EC2.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="index.html#projects">Back to projects</a>
+            <a class="button button-secondary" href="#app">Jump to the app</a>
+            <a class="button button-secondary" href="#presentation">Jump to presentation</a>
+            <a class="button button-secondary" href="#materials">Jump to slides</a>
+            <a class="button button-secondary" href="https://github.com/rjmichaelii/ES-603-final" target="_blank" rel="noopener">View repository</a>
+          </div>
+        </section>
+        <dl class="project-facts" aria-label="Project details">
+          <div><dt>Timeframe</dt><dd>Fall 2025 · ES 603 Engineering Sciences</dd></div>
+          <div><dt>Model</dt><dd>Keras neural network for regression</dd></div>
+          <div><dt>Deployment</dt><dd>Flask on AWS EC2</dd></div>
+        </dl>
+        <section class="section" id="app">
+          <div class="section-heading"><h2>Prediction Workflow</h2></div>
+          <div class="project-text-section project-text-section-compact">
+            <p>The form takes details such as mileage, model year, fuel type, and transmission. Flask passes those inputs through the prediction pipeline and returns an estimated price in USD. Select either screenshot to view it full size.</p>
+          </div>
+          <div class="community-carousel results-carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Used Car Price Predictor screenshots">
+            <div class="community-carousel-stage">
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/grad_classes/used-car-prediction-form.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/grad_classes/used-car-prediction-form.png" width="1006" height="663" alt="Vehicle details form with mileage, engine size, model year, seats, fuel, transmission, and ownership fields." loading="lazy" />
+                </a>
+                <figcaption>Enter vehicle details and select <strong>Predict Price</strong>.</figcaption>
+              </figure>
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/grad_classes/used-car-price-estimate.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/grad_classes/used-car-price-estimate.png" width="1004" height="689" alt="Price estimate screen displaying the model's estimated value and a reference range." loading="lazy" />
+                </a>
+                <figcaption>The results screen shows the estimated value for the submitted vehicle.</figcaption>
+              </figure>
+            </div>
+            <p class="carousel-position" data-carousel-position role="status" hidden></p>
+            <div class="carousel-controls" data-carousel-controls hidden>
+              <button class="carousel-button" type="button" data-carousel-prev aria-label="Previous app screenshot">&larr;</button>
+              <div class="carousel-dots" role="group" aria-label="Choose an app screenshot">
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Vehicle details form"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Price estimate"></button>
+              </div>
+              <button class="carousel-button" type="button" data-carousel-next aria-label="Next app screenshot">&rarr;</button>
+            </div>
+          </div>
+        </section>
+        <section class="section project-text-section">
+          <h2>From Dataset to Deployment</h2>
+          <p>I used 5,512 used-car listings to estimate a continuous price from both numeric features, such as mileage, and categorical features, such as fuel type. I standardized the numeric inputs and one-hot encoded the categories. <a href="https://www.kaggle.com/datasets/milanvaddoriya/old-car-price-prediction" target="_blank" rel="noopener">Old car price prediction dataset on Kaggle</a></p>
+          <p>I trained a fully connected Keras network with mean squared error as its loss and used validation mean absolute error for early stopping. I ran a grid search over learning rate, batch size, network depth, hidden-layer width, and ReLU versus ELU activation. The final configuration used two hidden layers with 256 units each and ELU activation.</p>
+          <p>Flask loaded the saved preprocessing pipeline and trained model to make predictions from the form. On EC2, I transferred the app files, resolved package dependencies, and configured network access so I could demonstrate the deployed app in a browser.</p>
+        </section>
+        <section class="section" id="presentation">
+          <div class="section-heading"><h2>Final Presentation</h2></div>
+          <div class="project-text-section project-text-section-compact">
+            <p>The final exam was a recorded walkthrough of up to ten minutes. I used it to explain my dataset and model choices, show how I tuned the network, and demonstrate the Flask prediction workflow on AWS.</p>
+          </div>
+          <div class="project-video">
+            <iframe src="https://www.youtube-nocookie.com/embed/tWgmUVKMFhE" title="RJ Michael — Used Car Price Predictor final presentation" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+          <p><a href="https://youtu.be/tWgmUVKMFhE" target="_blank" rel="noopener">Watch the presentation on YouTube</a></p>
+        </section>
+        <section class="section" id="materials">
+          <div class="section-heading"><h2>Presentation Materials</h2></div>
+          <article class="project-resource">
+            <h3>Neural Network Web App with AWS</h3>
+            <p>The final presentation covers data preparation, model tuning, the Flask workflow, and deployment lessons.</p>
+            <p><a class="project-resource-action" href="assets/projects/grad_classes/neural_network_web_app_final_project.pdf" download>Download slides (PDF) &darr;</a></p>
+            <details class="project-slide-preview" data-slide-preview>
+              <summary>View slides</summary>
+              <p><a href="assets/projects/grad_classes/neural_network_web_app_final_project.pdf" target="_blank" rel="noopener">Open PDF in a new tab</a></p>
+              <template>
+                <iframe src="assets/projects/grad_classes/neural_network_web_app_final_project.pdf" title="Neural Network Web App with AWS presentation" loading="lazy"></iframe>
+              </template>
+            </details>
+          </article>
+        </section>
+      </main>
+      <footer class="site-footer"><a class="back-to-top" href="#top">Back to top &uarr;</a><p>© <span id="year"></span> RJ Michael II</p></footer>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

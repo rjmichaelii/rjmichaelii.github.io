@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="RJ Michael's CSCE 662 data mining projects on San Francisco rent prediction and historical Olympic medal patterns." />
+    <title>Data Mining with Housing and Olympic Records | RJ Michael</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="project-detail-page">
+    <div class="page-shell">
+      <header class="site-header" data-project-header></header>
+      <main id="top">
+        <section class="project-detail-hero">
+          <p class="project-tag">Graduate Data Mining</p>
+          <h1>Data Mining with Housing and Olympic Records</h1>
+          <p>For CSCE 662, I built two notebook workflows. One predicts reported rents in San Francisco. The other finds historical patterns in Olympic medal outcomes.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="index.html#projects">Back to projects</a>
+            <a class="button button-secondary" href="#results">Jump to rent results</a>
+            <a class="button button-secondary" href="#rent-maps">Jump to rent maps</a>
+            <a class="button button-secondary" href="#olympic-analysis">Jump to Olympic analysis</a>
+            <a class="button button-secondary" href="https://github.com/rjmichaelii/CSCE-662-Assignment-1" target="_blank" rel="noopener">Assignment 1 repository</a>
+            <a class="button button-secondary" href="https://github.com/rjmichaelii/CSCE-662-Assignment-2" target="_blank" rel="noopener">Assignment 2 repository</a>
+          </div>
+        </section>
+        <dl class="project-facts" aria-label="Project details">
+          <div><dt>Timeframe</dt><dd>Spring 2026 · CSCE 662 Data Mining</dd></div>
+          <div><dt>Housing</dt><dd>Rent regression and district maps</dd></div>
+          <div><dt>Olympics</dt><dd>Historical profile mining and statistical testing</dd></div>
+        </dl>
+        <section class="section project-text-section">
+          <h2>Assignment 1 · San Francisco Rent Analysis</h2>
+          <p>To help someone moving to San Francisco understand what to budget, I used public housing records to compare rents by neighborhood and unit size. I built interactive district maps and tested models that estimate reported monthly rent.</p>
+          <p>I converted reported rent and square-footage ranges to numeric midpoints, standardized bedroom and bathroom counts, and kept rentals and vacant units with valid rent values.</p>
+          <p>I used scikit-learn pipelines to fill in missing predictors and encode categories. On the same 80/20 train-test split, I compared Random Forest, linear regression, and ridge regression with a baseline that predicted the training-set median. Random Forest had a mean absolute error of about $317, compared with $951 for the baseline. The target was the midpoint of each reported rent range. <a href="https://github.com/rjmichaelii/CSCE-662-Assignment-1" target="_blank" rel="noopener">View the Assignment 1 repository</a></p>
+        </section>
+        <section class="section" id="rent-maps">
+          <div class="section-heading"><h2>Interactive Rent Maps</h2></div>
+          <ul class="project-resources">
+            <li>
+              <article class="project-resource">
+                <h3>District Boundaries</h3>
+                <p>Compare median reported rents using official San Francisco supervisorial district boundaries. Hover over a district for its summary.</p>
+                <p><a href="assets/projects/grad_classes/data_mining/assignment_1/district_polygon_map.html" target="_blank" rel="noopener">Open boundary map in a new tab</a></p>
+                <iframe class="project-map" src="assets/projects/grad_classes/data_mining/assignment_1/district_polygon_map.html" title="San Francisco rent by supervisorial district boundary" loading="lazy"></iframe>
+              </article>
+            </li>
+            <li>
+              <article class="project-resource">
+                <h3>District Markers</h3>
+                <p>Select a marker to see the district’s median rent, mean rent, and listing count. Each marker sits at the average coordinates of listings in its district.</p>
+                <p><a href="assets/projects/grad_classes/data_mining/assignment_1/district_marker_map.html" target="_blank" rel="noopener">Open marker map in a new tab</a></p>
+                <iframe class="project-map" src="assets/projects/grad_classes/data_mining/assignment_1/district_marker_map.html" title="San Francisco rent summaries by supervisorial district marker" loading="lazy"></iframe>
+              </article>
+            </li>
+          </ul>
+        </section>
+        <section class="section" id="results">
+          <div class="section-heading"><h2>Rent Results</h2></div>
+          <div class="project-text-section project-text-section-compact">
+            <p>Select a chart to view it full size.</p>
+          </div>
+          <div class="community-carousel results-carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="San Francisco rent analysis charts">
+            <div class="community-carousel-stage">
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/grad_classes/data_mining/assignment_1/top_and_bottom_10_neighborhoods_by_median_rent.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/grad_classes/data_mining/assignment_1/top_and_bottom_10_neighborhoods_by_median_rent.png" width="1583" height="684" alt="Side-by-side bar charts of the ten highest and ten lowest neighborhood median rents." loading="lazy" />
+                </a>
+                <figcaption>Reported rents varied by neighborhood. The Presidio ranked highest based on a single record.</figcaption>
+              </figure>
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/grad_classes/data_mining/assignment_1/top_neighborhoods_by_median_rent_per_square_foot.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/grad_classes/data_mining/assignment_1/top_neighborhoods_by_median_rent_per_square_foot.png" width="1089" height="628" alt="Bar chart ranking neighborhoods by median rent per square foot." loading="lazy" />
+                </a>
+                <figcaption>Rent per square foot compares reported prices relative to unit size.</figcaption>
+              </figure>
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/grad_classes/data_mining/assignment_1/median_rent_by_bedroom_count.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/grad_classes/data_mining/assignment_1/median_rent_by_bedroom_count.png" width="709" height="473" alt="Bar chart showing higher median monthly rent at each successive bedroom count in the cleaned records." loading="lazy" />
+                </a>
+                <figcaption>Median reported rent rose with bedroom count, from about $1,626 for studios to $3,126 for two-bedroom units.</figcaption>
+              </figure>
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/grad_classes/data_mining/assignment_1/median_rent_by_submission_year.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/grad_classes/data_mining/assignment_1/median_rent_by_submission_year.png" width="786" height="473" alt="Line chart of median reported monthly rent for submissions from 2022 through 2026." loading="lazy" />
+                </a>
+                <figcaption>Each point summarizes records submitted that year. Median reported rent was about $2,376 for submissions in 2023, 2024, and 2025.</figcaption>
+              </figure>
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/grad_classes/data_mining/rent-model-error.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/grad_classes/data_mining/rent-model-error.png" width="1440" height="1080" alt="Mean absolute error in USD was 317 for Random Forest, 641 for Linear Regression, 641 for Ridge Regression, and 951 for the median baseline." loading="lazy" />
+                </a>
+                <figcaption>Random Forest had the lowest test-set mean absolute error among the rent models.</figcaption>
+              </figure>
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/grad_classes/data_mining/assignment_1/actual_vs_predicted_rent_random_forest.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/grad_classes/data_mining/assignment_1/actual_vs_predicted_rent_random_forest.png" width="716" height="550" alt="Scatter plot comparing reported rent midpoints with Random Forest predictions against a diagonal reference line." loading="lazy" />
+                </a>
+                <figcaption>Points nearer the diagonal represent smaller prediction errors.</figcaption>
+              </figure>
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/grad_classes/data_mining/assignment_1/top_5_random_forest_feature_importances.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/grad_classes/data_mining/assignment_1/top_5_random_forest_feature_importances.png" width="1090" height="627" alt="Horizontal bar chart with bathroom count, occupancy or vacancy year, and square footage as the three leading features." loading="lazy" />
+                </a>
+                <figcaption>Bathroom count, occupancy or vacancy year, and square footage ranked highest in the fitted model.</figcaption>
+              </figure>
+            </div>
+            <p class="carousel-position" data-carousel-position role="status" hidden></p>
+            <div class="carousel-controls" data-carousel-controls hidden>
+              <button class="carousel-button" type="button" data-carousel-prev aria-label="Previous results chart">&larr;</button>
+              <div class="carousel-dots" role="group" aria-label="Choose a results chart">
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Neighborhood rent rankings"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Rent per square foot"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Rent by bedroom count"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Rent by submission year"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Rent prediction error"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Actual versus predicted rent"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Random Forest feature importance"></button>
+              </div>
+              <button class="carousel-button" type="button" data-carousel-next aria-label="Next results chart">&rarr;</button>
+            </div>
+          </div>
+        </section>
+        <section class="section" id="olympic-analysis">
+          <div class="section-heading"><h2>Assignment 2 · Olympic Athlete Profile Mining</h2></div>
+          <div class="project-text-section project-text-section-compact">
+            <p>For the open-ended second assignment, I explored how analysts might prioritize research when training and scouting resources are limited. I used historical Olympic records to identify athlete-event profiles with unusually high medal rates for closer review.</p>
+            <p>I cleaned 271,116 athlete-event records from 135,571 athletes across 66 sports at the 1896–2016 Olympic Games. I standardized missing values and numeric fields, added a medal flag for each start, and summarized participation and medal rates by sport.</p>
+            <p>I built profiles from up to three characteristics, including sport, era, and age band. Among profiles with at least 250 starts, I compared the ones above the overall 14.67% medal rate with that baseline and applied the Benjamini–Hochberg correction to the tested profiles.</p>
+            <p>In the full-dataset run, 2,210 of 2,790 tested profiles met the adjusted threshold of <i>q</i> ≤ 0.05. Sailors age 35 and older before 1948 earned medals in 178 of 307 starts, a rate of 58.0%. Missing measurements, repeat athlete entries, and differences in historical access to the Games affect how these associations can be interpreted. <a href="https://github.com/rjmichaelii/CSCE-662-Assignment-2/blob/main/results/report.md" target="_blank" rel="noopener">Read the results report</a> · <a href="https://github.com/rjmichaelii/CSCE-662-Assignment-2" target="_blank" rel="noopener">View the Assignment 2 repository</a></p>
+          </div>
+          <div class="community-carousel results-carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Olympic athlete profile analysis charts">
+            <div class="community-carousel-stage">
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/grad_classes/data_mining/olympic-medal-rates.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/grad_classes/data_mining/olympic-medal-rates.png" width="1440" height="1080" alt="Medal rates were 58.0% for early-era sailors age 35 and older, 51.7% for early-era archery, 47.9% for early-era hockey, and 14.7% across all athlete-event starts." loading="lazy" />
+                </a>
+                <figcaption>Three historical profiles with higher medal rates than the full dataset. Select either chart to view it full size.</figcaption>
+              </figure>
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/grad_classes/data_mining/olympic-missing-measurements.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/grad_classes/data_mining/olympic-missing-measurements.png" width="1440" height="1080" alt="The dataset is missing age in 3.5% of records, height in 22.2%, and weight in 23.2%." loading="lazy" />
+                </a>
+                <figcaption>More than one in five records lacked height or weight measurements, limiting which starts could contribute to those profiles.</figcaption>
+              </figure>
+            </div>
+            <p class="carousel-position" data-carousel-position role="status" hidden></p>
+            <div class="carousel-controls" data-carousel-controls hidden>
+              <button class="carousel-button" type="button" data-carousel-prev aria-label="Previous Olympic results chart">&larr;</button>
+              <div class="carousel-dots" role="group" aria-label="Choose an Olympic results chart">
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Olympic medal rates"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Missing athlete measurements"></button>
+              </div>
+              <button class="carousel-button" type="button" data-carousel-next aria-label="Next Olympic results chart">&rarr;</button>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="site-footer"><a class="back-to-top" href="#top">Back to top &uarr;</a><p>© <span id="year"></span> RJ Michael II</p></footer>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

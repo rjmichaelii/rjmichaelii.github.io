@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A graduate team project exploring diabetes and depression-related classification using public health survey data, with attention to class imbalance and model evaluation." />
+    <title>Diabetes &amp; Depression Modeling | RJ Michael</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="project-detail-page">
+    <div class="page-shell">
+      <header class="site-header" data-project-header></header>
+      <main id="top">
+        <section class="project-detail-hero">
+          <p class="project-tag">Health Data Science</p>
+          <h1>Diabetes &amp; Depression Modeling</h1>
+          <p>A graduate team project exploring diabetes and depression-related classification using public health survey data, with attention to class imbalance and model evaluation.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="index.html#projects">Back to projects</a>
+            <a class="button button-secondary" href="#results">Jump to model results</a>
+            <a class="button button-secondary" href="#materials">Jump to materials</a>
+            <a class="button button-secondary" href="https://github.com/rjmichaelii/615-ML-Project" target="_blank" rel="noopener">View repository</a>
+          </div>
+        </section>
+        <dl class="project-facts" aria-label="Project details">
+          <div><dt>Timeframe</dt><dd>Spring 2026 · UAA</dd></div>
+          <div><dt>Role</dt><dd>Graduate project team member</dd></div>
+          <div><dt>Focus</dt><dd>Public health survey modeling</dd></div>
+        </dl>
+        <section class="section project-text-section">
+          <h2>Project Goal</h2>
+          <p>For our spring 2026 CSCE 415/615 project at the University of Alaska Anchorage, Amine Benarroudj, Addison Dobbs, and I explored whether health behaviors, demographic factors, and mental health indicators could support classification of diabetes and depression-related outcomes.</p>
+          <p>The project used survey data to compare modeling approaches and understand their tradeoffs. It extended my interest in the relationship between diabetes and mental health into a graduate machine learning project.</p>
+        </section>
+        <section class="section">
+          <div class="section-heading"><h2>Data &amp; Modeling Approach</h2></div>
+          <figure class="detail-image">
+            <img src="assets/projects/diabetes_and_depression/health-research-workflow.svg" alt="Workflow from BRFSS survey responses through variable preparation to comparison of accuracy, recall, and calibration." loading="lazy" />
+            <figcaption>Project workflow: prepare public health survey data, compare models, and evaluate more than overall accuracy.</figcaption>
+          </figure>
+          <div class="project-text-section">
+            <p>Our report used 2018–2021 Behavioral Risk Factor Surveillance System (BRFSS) data. The workflow converted survey files into tabular data, used the survey codebooks to interpret responses, and prepared health, behavioral, demographic, and healthcare-access variables for modeling.</p>
+          <p>The team compared Logistic Regression, Random Forest, and XGBoost for the two classification tasks. A Bayesian hierarchical model was also evaluated for the depression-related task. Evaluation included accuracy, precision, recall, F1-score, and, for the Bayesian model, a Brier score for probabilistic predictions.</p>
+          </div>
+        </section>
+        <section class="section" id="results">
+          <div class="section-heading"><h2>Model Results</h2></div>
+          <div class="project-text-section project-text-section-compact">
+            <p>Overall accuracy can hide missed cases, and the test sets varied by model. Select any slide to view it at full size.</p>
+          </div>
+          <div class="community-carousel results-carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Model results slides">
+            <div class="community-carousel-stage">
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/diabetes_and_depression/diabetes-results/accuracy-summary.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/diabetes_and_depression/diabetes-results/accuracy-summary.png" width="1600" height="900" alt="Accuracy table comparing Logistic Regression, Random Forest, XGBoost, and the Bayesian hierarchical model across the two classification tasks." loading="lazy" />
+                </a>
+                <figcaption><strong>Accuracy overview.</strong> Random Forest reported 86.9% accuracy for diabetes and 85.7% for depression.</figcaption>
+              </figure>
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/diabetes_and_depression/diabetes_depression_thumbnail.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/diabetes_and_depression/diabetes_depression_thumbnail.png" width="1141" height="643" alt="XGBoost confusion matrices and classification reports for depression and diabetes." loading="lazy" />
+                </a>
+                <figcaption><strong>XGBoost.</strong> The diabetes model identified 3,278 of 4,134 positive cases, about 79% recall.</figcaption>
+              </figure>
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/diabetes_and_depression/diabetes-results/random-forest.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/diabetes_and_depression/diabetes-results/random-forest.png" width="1600" height="900" alt="Random Forest confusion matrices and heatmaps showing precision, recall, and F1-score for both outcomes." loading="lazy" />
+                </a>
+                <figcaption><strong>Random Forest.</strong> The diabetes model had 41% positive-class recall on its test set.</figcaption>
+              </figure>
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/diabetes_and_depression/diabetes-results/bayesian-hierarchical.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/diabetes_and_depression/diabetes-results/bayesian-hierarchical.png" width="1600" height="900" alt="Classification report and probability metrics for the Bayesian hierarchical model." loading="lazy" />
+                </a>
+                <figcaption><strong>Bayesian hierarchical model.</strong> The depression-related model reported 85.2% accuracy and a Brier score of 0.108.</figcaption>
+              </figure>
+            </div>
+            <p class="carousel-position" data-carousel-position role="status" hidden></p>
+            <div class="carousel-controls" data-carousel-controls hidden>
+              <button class="carousel-button" type="button" data-carousel-prev aria-label="Previous results slide">&larr;</button>
+              <div class="carousel-dots" role="group" aria-label="Choose a results slide">
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Accuracy overview"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="XGBoost results"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Random Forest results"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Bayesian hierarchical model results"></button>
+              </div>
+              <button class="carousel-button" type="button" data-carousel-next aria-label="Next results slide">&rarr;</button>
+            </div>
+          </div>
+        </section>
+        <section class="section project-text-section">
+          <h2>Limitations &amp; Next Steps</h2>
+          <p>The results reflect an academic analysis of self-reported, cross-sectional survey data. Class imbalance, missing responses, and limited model tuning constrained the experiments. These results do not establish clinical performance or causal relationships between diabetes and depression.</p>
+          <p>Future work could examine class balancing, decision thresholds, more extensive tuning, and performance across demographic groups. The priority would be understanding which respondents the models miss and how reliably the results generalize.</p>
+        </section>
+        <section class="section" id="materials">
+          <div class="section-heading"><h2>Presentation Materials</h2></div>
+          <ul class="project-resources">
+            <li>
+              <article class="project-resource">
+                <h3>Predicting Disease Risk Using Machine Learning</h3>
+                <p>The CSCE 415/615 team presentation covers the BRFSS dataset, model results, and each team member’s contributions.</p>
+                <span class="project-resource-meta">15 slides · PowerPoint</span>
+                <p><a class="project-resource-action" href="assets/projects/diabetes_and_depression/diabetes_depression_project_final.pptx" download>Download PowerPoint &darr;</a></p>
+                <details class="project-slide-preview" data-slide-preview>
+                  <summary>View slides</summary>
+                  <p><a href="assets/projects/diabetes_and_depression/diabetes_depression_project_final.pdf" target="_blank" rel="noopener">Open PDF in a new tab</a></p>
+                  <template>
+                    <iframe src="assets/projects/diabetes_and_depression/diabetes_depression_project_final.pdf" title="Predicting Disease Risk Using Machine Learning slides" loading="lazy"></iframe>
+                  </template>
+                </details>
+              </article>
+            </li>
+            <li>
+              <article class="project-resource">
+                <h3>Final Report</h3>
+                <p>The team’s writeup covers data preparation, model comparisons, results, and limitations.</p>
+                <span class="project-resource-meta">27 pages · PDF</span>
+                <p><a class="project-resource-action" href="assets/projects/diabetes_and_depression/CSCE_615_project_report.pdf" download>Download report &darr;</a></p>
+                <details class="project-slide-preview" data-slide-preview>
+                  <summary>View report</summary>
+                  <p><a href="assets/projects/diabetes_and_depression/CSCE_615_project_report.pdf" target="_blank" rel="noopener">Open PDF in a new tab</a></p>
+                  <template>
+                    <iframe src="assets/projects/diabetes_and_depression/CSCE_615_project_report.pdf" title="Diabetes and Depression Modeling final report" loading="lazy"></iframe>
+                  </template>
+                </details>
+              </article>
+            </li>
+          </ul>
+        </section>
+      </main>
+      <footer class="site-footer"><a class="back-to-top" href="#top">Back to top &uarr;</a><p>© <span id="year"></span> RJ Michael II</p></footer>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

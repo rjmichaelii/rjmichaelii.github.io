@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-labelledby="title">
+  <title id="title">Public health modeling workflow</title>
+  <rect width="720" height="400" fill="#302d2a"/>
+  <g fill="none" stroke="#ff8c42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="44" y="142" width="188" height="144" rx="18"/>
+    <rect x="266" y="142" width="188" height="144" rx="18"/>
+    <rect x="488" y="142" width="188" height="144" rx="18"/>
+    <path d="M234 214h28m-7-7 7 7-7 7M456 214h28m-7-7 7 7-7 7"/>
+  </g>
+  <g fill="#fff8ef" font-family="system-ui, sans-serif" text-anchor="middle">
+    <text x="360" y="78" font-size="24" font-weight="700">Public health modeling workflow</text>
+    <text x="138" y="192" font-size="18" font-weight="700">BRFSS survey data</text>
+    <text x="138" y="234" font-size="12" fill="#f1e4d2">2018–2021 responses</text>
+    <text x="360" y="192" font-size="18" font-weight="700">Prepare variables</text>
+    <text x="360" y="234" font-size="12" fill="#f1e4d2">Clean, encode, standardize</text>
+    <text x="582" y="192" font-size="18" font-weight="700">Compare models</text>
+    <text x="582" y="234" font-size="12" fill="#f1e4d2">Accuracy, recall, calibration</text>
+  </g>
+  <g fill="#ff8c42">
+    <circle cx="138" cy="142" r="6"/><circle cx="360" cy="142" r="6"/><circle cx="582" cy="142" r="6"/>
+  </g>
+</svg>

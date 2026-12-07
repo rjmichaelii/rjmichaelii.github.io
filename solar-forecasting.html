@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Distributed solar forecasting and duck curve analysis by RJ Michael."
+    />
+    <title>Solar Forecasting Project | RJ Michael</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="project-detail-page">
+    <div class="page-shell">
+      <header class="site-header" data-project-header></header>
+
+      <main id="top">
+        <section class="project-detail-hero">
+          <p class="project-tag">Energy + AI</p>
+          <h1>Distributed Solar Forecasting</h1>
+          <p>
+            A collection of analysis and visualization work exploring short-term solar forecasting
+            and the effect of distributed solar generation on daily utility demand in Fairbanks.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="index.html#projects">Back to projects</a>
+            <a class="button button-secondary" href="#results">Jump to model results</a>
+            <a class="button button-secondary" href="#presentation">Jump to presentation</a>
+            <a class="button button-secondary" href="#materials">Jump to slides</a>
+          </div>
+          <p class="repository-note"><strong>Repository:</strong> Private. Code is available upon request.</p>
+        </section>
+
+        <dl class="project-facts" aria-label="Project details">
+          <div><dt>Timeframe</dt><dd>Summer 2025 · ACEP / GVEA</dd></div>
+          <div><dt>Role</dt><dd>Data Science Intern</dd></div>
+          <div><dt>Focus</dt><dd>Solar forecasting</dd></div>
+        </dl>
+
+        <section class="section project-text-section">
+          <h2>Project Goal</h2>
+          <p>
+            Distributed solar can make daily utility demand harder to anticipate because generation
+            changes with weather, season, and time of day. This project explored how a next-day
+            forecast could make that variability more visible for planning conversations in the
+            Fairbanks service area.
+          </p>
+          <p>
+            The work focused on two related questions: how accurately can hourly distributed solar
+            generation be predicted, and how does solar output reshape the demand curve a utility
+            must serve throughout the day?
+          </p>
+        </section>
+
+        <section class="section" id="forecast">
+          <div class="section-heading">
+            <h2>Data &amp; Modeling Approach</h2>
+          </div>
+          <div class="detail-layout detail-layout-stacked">
+            <figure class="detail-image">
+              <img
+                src="assets/projects/forecasting/distributed_solar_pipeline.jpg"
+                alt="Distributed solar forecasting pipeline showing weather inputs, a model, forecast output, and model comparison metrics."
+              />
+              <figcaption>Workflow overview: weather and solar inputs feed the forecasting model, which produces a 24-hour prediction and model-comparison metrics.</figcaption>
+            </figure>
+            <div class="detail-copy">
+              <h3>Model comparison for utility planning</h3>
+              <p>
+                The forecasting workflow combines weather observations, solar radiation, historical
+                generation, and time-series features to estimate the next 24 hours of distributed
+                solar output. The goal was to turn several separate data sources into a repeatable
+                workflow that could support planning conversations for a utility service area.
+              </p>
+              <p>
+                After preparing the data in Python with Pandas and NumPy, I compared XGBoost, LSTM,
+                and Prophet models using both single-day and full-test-set metrics. The resulting
+                charts make model performance and the practical shape of a daily solar forecast
+                easier to understand without requiring a reader to inspect the source data.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="results">
+          <div class="section-heading">
+            <h2>Model Results</h2>
+          </div>
+          <div class="project-text-section project-text-section-compact">
+            <p>
+              The model comparison uses the same evaluation framework across XGBoost, LSTM, and
+              Prophet so their forecasts can be interpreted side by side. The charts show how each
+              approach follows the daily production curve, while the summaries capture error and
+              fit over a single day and the complete test set.
+            </p>
+          </div>
+          <div class="community-carousel results-carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Solar forecasting model results">
+            <div class="community-carousel-stage">
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/forecasting/xgboost.jpg" target="_blank" rel="noopener">
+                  <img src="assets/projects/forecasting/xgboost.jpg" alt="XGBoost 24-hour solar forecast comparing actual and predicted generation." loading="lazy" />
+                </a>
+                <figcaption>XGBoost forecast: actual and predicted solar generation across a 24-hour period.</figcaption>
+              </figure>
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/forecasting/lstm.jpg" target="_blank" rel="noopener">
+                  <img src="assets/projects/forecasting/lstm.jpg" alt="LSTM 24-hour solar forecast comparing actual and predicted generation." loading="lazy" />
+                </a>
+                <figcaption>LSTM forecast: a neural-network model evaluated against the same hourly generation profile.</figcaption>
+              </figure>
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/forecasting/prophet.jpg" target="_blank" rel="noopener">
+                  <img src="assets/projects/forecasting/prophet.jpg" alt="Prophet 24-hour solar forecast comparing actual and predicted generation." loading="lazy" />
+                </a>
+                <figcaption>Prophet forecast: a time-series baseline compared with observed solar generation.</figcaption>
+              </figure>
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/forecasting/5_31_25_summary.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/forecasting/5_31_25_summary.png" alt="Evaluation metric summary for XGBoost, LSTM, and Prophet on May 31, 2025." loading="lazy" />
+                </a>
+                <figcaption>Single-day evaluation summary for May 31, 2025, including MAE, RMSE, and R-squared.</figcaption>
+              </figure>
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/forecasting/test_set_summary.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/forecasting/test_set_summary.png" alt="Evaluation metric summary for XGBoost, LSTM, and Prophet on the full test set." loading="lazy" />
+                </a>
+                <figcaption>Full test-set evaluation summary comparing error and fit metrics across all three models.</figcaption>
+              </figure>
+            </div>
+            <p class="carousel-position" data-carousel-position role="status" hidden></p>
+            <div class="carousel-controls" data-carousel-controls hidden>
+              <button class="carousel-button" type="button" data-carousel-prev aria-label="Previous model result">&larr;</button>
+              <div class="carousel-dots" role="group" aria-label="Select model result">
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Show XGBoost forecast"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Show LSTM forecast"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Show Prophet forecast"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Show single-day evaluation summary"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Show full test-set evaluation summary"></button>
+              </div>
+              <button class="carousel-button" type="button" data-carousel-next aria-label="Next model result">&rarr;</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section project-text-section">
+          <h2>Key Findings</h2>
+          <p>
+            The results show that model performance depends on the metric and evaluation period,
+            rather than producing one universal winner. On the full test set, LSTM had the lowest
+            mean absolute error at 141.13 kWh, while Prophet had the lowest RMSE at 278.18 kWh and
+            the highest R-squared value at 0.9416. XGBoost remained competitive, with a 0.9407
+            R-squared value and a 152.90 kWh mean absolute error.
+          </p>
+          <p>
+            That tradeoff matters in practice: a utility team can select a model based on whether
+            minimizing typical hourly error, avoiding larger misses, or explaining the forecast is
+            most important for a specific planning decision.
+          </p>
+        </section>
+
+        <section class="section project-text-section">
+          <h2>Practical Use &amp; Next Steps</h2>
+          <p>
+            A 24-hour distributed solar forecast can help operators and planners anticipate when
+            local generation will reduce net demand and when conventional resources may need to
+            ramp. Paired with duck curve analysis, the forecast gives technical and non-technical
+            stakeholders a shared view of how solar growth affects daily operations.
+          </p>
+          <p>
+            Future work could expand the dataset across additional seasons, evaluate more weather
+            features, test ensemble approaches, and package the workflow into a repeatable tool for
+            routine forecasting and scenario analysis.
+          </p>
+        </section>
+
+        <section class="section" id="presentation">
+          <div class="section-heading"><h2>2025 Internship Presentation</h2></div>
+          <div class="project-text-section project-text-section-compact">
+            <p>My final ACEP internship talk brings together the distributed solar forecasting work and the related duck curve and mapping visualizations.</p>
+          </div>
+          <div class="project-video">
+            <iframe src="https://www.youtube-nocookie.com/embed/cRDK7_8MYE0" title="RJ Michael — 2025 ACEP distributed solar forecasting internship final presentation" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+          <p><a href="https://www.youtube.com/watch?v=cRDK7_8MYE0" target="_blank" rel="noreferrer">Watch the 2025 presentation on YouTube</a></p>
+        </section>
+        <section class="section" id="materials">
+          <div class="section-heading"><h2>Presentation Materials</h2></div>
+          <div class="project-text-section project-text-section-compact">
+            <p>Slides from my 2025 ACEP internship talk.</p>
+          </div>
+          <ul class="project-resources">
+            <li>
+              <article class="project-resource">
+                <h3>2025 ACEP Final Presentation</h3>
+                <p>Solar forecasting, duck curve analysis, and solar array mapping.</p>
+                <span class="project-resource-meta">28 slides · PowerPoint · 19.9 MB</span>
+                <p><a class="project-resource-action" href="assets/slides/final_presentation/Data_Science_RJ_Michael-ACEP_Final_Presentation.pptx" download>Download PowerPoint &darr;</a></p>
+                <details class="project-slide-preview" data-slide-preview>
+                  <summary>View slides</summary>
+                  <p><a href="assets/slides/final_presentation/Data_Science_RJ_Michael-ACEP_Final_Presentation.pdf" target="_blank" rel="noopener">Open PDF in a new tab</a></p>
+                  <template>
+                    <iframe src="assets/slides/final_presentation/Data_Science_RJ_Michael-ACEP_Final_Presentation.pdf" title="2025 ACEP Final Presentation slides" loading="lazy"></iframe>
+                  </template>
+                </details>
+              </article>
+            </li>
+          </ul>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <a class="back-to-top" href="#top">Back to top &uarr;</a>
+        <p>© <span id="year"></span> RJ Michael II</p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

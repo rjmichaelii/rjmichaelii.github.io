@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_0a00bbeee911537a6746cfd27f5a0d1c {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_0a00bbeee911537a6746cfd27f5a0d1c" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_0a00bbeee911537a6746cfd27f5a0d1c = L.map(
+                "map_0a00bbeee911537a6746cfd27f5a0d1c",
+                {
+                    center: [37.7749, -122.4194],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_08de54acfa250dd42f85b7bdb1f2ac33 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_08de54acfa250dd42f85b7bdb1f2ac33.addTo(map_0a00bbeee911537a6746cfd27f5a0d1c);
+            // Use the same geographic extent as the district boundary map.
+            map_0a00bbeee911537a6746cfd27f5a0d1c.fitBounds([
+                [37.70786559211458, -122.51494800067921],
+                [37.811573999924946, -122.35696700045479],
+            ], {animate: false});
+        
+    
+            var circle_marker_7a99ecd72c15d1586ae0b82d50403d62 = L.circleMarker(
+                [37.74736631892807, -122.39355119137787],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "royalblue", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.267082561653183, "stroke": true, "weight": 1.5}
+            ).addTo(map_0a00bbeee911537a6746cfd27f5a0d1c);
+        
+    
+        var popup_2488618e9c43beef0916d3f3d2219389 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f0ba72c845b9bc45a1684520a07f09a1 = $(`<div id="html_f0ba72c845b9bc45a1684520a07f09a1" style="width: 100.0%; height: 100.0%;">     <b>Supervisor District:</b> 10<br>     <b>Median Rent:</b> $3,125.50<br>     <b>Mean Rent:</b> $3,031.60<br>     <b>Listings:</b> 12999     </div>`)[0];
+                popup_2488618e9c43beef0916d3f3d2219389.setContent(html_f0ba72c845b9bc45a1684520a07f09a1);
+            
+        
+
+        circle_marker_7a99ecd72c15d1586ae0b82d50403d62.bindPopup(popup_2488618e9c43beef0916d3f3d2219389)
+        ;
+
+        
+    
+    
+            circle_marker_7a99ecd72c15d1586ae0b82d50403d62.bindTooltip(
+                `<div>
+                     District 10
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ce93e49efe3c2d3b2698c3249e1d7d3f = L.circleMarker(
+                [37.777820353719285, -122.40354846485123],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "royalblue", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.918608051467004, "stroke": true, "weight": 1.5}
+            ).addTo(map_0a00bbeee911537a6746cfd27f5a0d1c);
+        
+    
+        var popup_0f29091d27aa6cb6eda2dfa93cf9bdcb = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d8b0cd7ae29743423e5b68a6bcd9b6e7 = $(`<div id="html_d8b0cd7ae29743423e5b68a6bcd9b6e7" style="width: 100.0%; height: 100.0%;">     <b>Supervisor District:</b> 6<br>     <b>Median Rent:</b> $2,875.50<br>     <b>Mean Rent:</b> $2,972.97<br>     <b>Listings:</b> 50460     </div>`)[0];
+                popup_0f29091d27aa6cb6eda2dfa93cf9bdcb.setContent(html_d8b0cd7ae29743423e5b68a6bcd9b6e7);
+            
+        
+
+        circle_marker_ce93e49efe3c2d3b2698c3249e1d7d3f.bindPopup(popup_0f29091d27aa6cb6eda2dfa93cf9bdcb)
+        ;
+
+        
+    
+    
+            circle_marker_ce93e49efe3c2d3b2698c3249e1d7d3f.bindTooltip(
+                `<div>
+                     District 6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ce9fd92ad720e9108ca21147d71157d5 = L.circleMarker(
+                [37.79397830591379, -122.43443785189281],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "royalblue", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.814211911492349, "stroke": true, "weight": 1.5}
+            ).addTo(map_0a00bbeee911537a6746cfd27f5a0d1c);
+        
+    
+        var popup_494baaa72321bae737eeb87dfc6765b0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_179c91d5692808f5f544e92c18414eca = $(`<div id="html_179c91d5692808f5f544e92c18414eca" style="width: 100.0%; height: 100.0%;">     <b>Supervisor District:</b> 2<br>     <b>Median Rent:</b> $2,625.50<br>     <b>Mean Rent:</b> $2,867.41<br>     <b>Listings:</b> 69907     </div>`)[0];
+                popup_494baaa72321bae737eeb87dfc6765b0.setContent(html_179c91d5692808f5f544e92c18414eca);
+            
+        
+
+        circle_marker_ce9fd92ad720e9108ca21147d71157d5.bindPopup(popup_494baaa72321bae737eeb87dfc6765b0)
+        ;
+
+        
+    
+    
+            circle_marker_ce9fd92ad720e9108ca21147d71157d5.bindTooltip(
+                `<div>
+                     District 2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c2d7989b5fc3959e62155aa4db16ea11 = L.circleMarker(
+                [37.73509574700355, -122.47359932958402],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "royalblue", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.044838678233745, "stroke": true, "weight": 1.5}
+            ).addTo(map_0a00bbeee911537a6746cfd27f5a0d1c);
+        
+    
+        var popup_4ff7dccba2baaef82fc100b6f1e3ed95 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1bb48529ff67c59ff83736f15c2c2987 = $(`<div id="html_1bb48529ff67c59ff83736f15c2c2987" style="width: 100.0%; height: 100.0%;">     <b>Supervisor District:</b> 7<br>     <b>Median Rent:</b> $2,625.50<br>     <b>Mean Rent:</b> $2,644.00<br>     <b>Listings:</b> 31237     </div>`)[0];
+                popup_4ff7dccba2baaef82fc100b6f1e3ed95.setContent(html_1bb48529ff67c59ff83736f15c2c2987);
+            
+        
+
+        circle_marker_c2d7989b5fc3959e62155aa4db16ea11.bindPopup(popup_4ff7dccba2baaef82fc100b6f1e3ed95)
+        ;
+
+        
+    
+    
+            circle_marker_c2d7989b5fc3959e62155aa4db16ea11.bindTooltip(
+                `<div>
+                     District 7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b4600370d2f3a6eaf5110c154fd5264c = L.circleMarker(
+                [37.75893075983242, -122.43414642654427],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "royalblue", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.449069110049713, "stroke": true, "weight": 1.5}
+            ).addTo(map_0a00bbeee911537a6746cfd27f5a0d1c);
+        
+    
+        var popup_3907468f1a24d36489e84a23e45b6a1b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ccd649e630409d438839ddbd9a295e8c = $(`<div id="html_ccd649e630409d438839ddbd9a295e8c" style="width: 100.0%; height: 100.0%;">     <b>Supervisor District:</b> 8<br>     <b>Median Rent:</b> $2,625.50<br>     <b>Mean Rent:</b> $2,691.51<br>     <b>Listings:</b> 45643     </div>`)[0];
+                popup_3907468f1a24d36489e84a23e45b6a1b.setContent(html_ccd649e630409d438839ddbd9a295e8c);
+            
+        
+
+        circle_marker_b4600370d2f3a6eaf5110c154fd5264c.bindPopup(popup_3907468f1a24d36489e84a23e45b6a1b)
+        ;
+
+        
+    
+    
+            circle_marker_b4600370d2f3a6eaf5110c154fd5264c.bindTooltip(
+                `<div>
+                     District 8
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c5787ddd0bf462c5fde71f405480a847 = L.circleMarker(
+                [37.77958545759748, -122.47724400421767],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "royalblue", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.085388439419047, "stroke": true, "weight": 1.5}
+            ).addTo(map_0a00bbeee911537a6746cfd27f5a0d1c);
+        
+    
+        var popup_54566b73513737c490f3b51b0d66273f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_65b1ee7c46ebfec34c12cb43bf26eebb = $(`<div id="html_65b1ee7c46ebfec34c12cb43bf26eebb" style="width: 100.0%; height: 100.0%;">     <b>Supervisor District:</b> 1<br>     <b>Median Rent:</b> $2,375.50<br>     <b>Mean Rent:</b> $2,408.20<br>     <b>Listings:</b> 31653     </div>`)[0];
+                popup_54566b73513737c490f3b51b0d66273f.setContent(html_65b1ee7c46ebfec34c12cb43bf26eebb);
+            
+        
+
+        circle_marker_c5787ddd0bf462c5fde71f405480a847.bindPopup(popup_54566b73513737c490f3b51b0d66273f)
+        ;
+
+        
+    
+    
+            circle_marker_c5787ddd0bf462c5fde71f405480a847.bindTooltip(
+                `<div>
+                     District 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_508491589592b28fc023f6f0e98972e9 = L.circleMarker(
+                [37.75312359321072, -122.49323487497274],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "royalblue", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.12642557754167, "stroke": true, "weight": 1.5}
+            ).addTo(map_0a00bbeee911537a6746cfd27f5a0d1c);
+        
+    
+        var popup_fb8b69341d08e0cc37a90b6270739288 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_571139f1aeee4860c66b07510b9c4f10 = $(`<div id="html_571139f1aeee4860c66b07510b9c4f10" style="width: 100.0%; height: 100.0%;">     <b>Supervisor District:</b> 4<br>     <b>Median Rent:</b> $2,375.50<br>     <b>Mean Rent:</b> $2,673.08<br>     <b>Listings:</b> 11556     </div>`)[0];
+                popup_fb8b69341d08e0cc37a90b6270739288.setContent(html_571139f1aeee4860c66b07510b9c4f10);
+            
+        
+
+        circle_marker_508491589592b28fc023f6f0e98972e9.bindPopup(popup_fb8b69341d08e0cc37a90b6270739288)
+        ;
+
+        
+    
+    
+            circle_marker_508491589592b28fc023f6f0e98972e9.bindTooltip(
+                `<div>
+                     District 4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4eca08d02162f2f980207a5ee6d5d08c = L.circleMarker(
+                [37.7195578553491, -122.44398467737086],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "royalblue", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.618188907300906, "stroke": true, "weight": 1.5}
+            ).addTo(map_0a00bbeee911537a6746cfd27f5a0d1c);
+        
+    
+        var popup_45bc9889800cd45ad79977ec6e1f0ff2 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_aaf8ceee1d8d000c6a3d3b1918756e2c = $(`<div id="html_aaf8ceee1d8d000c6a3d3b1918756e2c" style="width: 100.0%; height: 100.0%;">     <b>Supervisor District:</b> 11<br>     <b>Median Rent:</b> $2,375.50<br>     <b>Mean Rent:</b> $2,456.84<br>     <b>Listings:</b> 6342     </div>`)[0];
+                popup_45bc9889800cd45ad79977ec6e1f0ff2.setContent(html_aaf8ceee1d8d000c6a3d3b1918756e2c);
+            
+        
+
+        circle_marker_4eca08d02162f2f980207a5ee6d5d08c.bindPopup(popup_45bc9889800cd45ad79977ec6e1f0ff2)
+        ;
+
+        
+    
+    
+            circle_marker_4eca08d02162f2f980207a5ee6d5d08c.bindTooltip(
+                `<div>
+                     District 11
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_46ba2a2ee20fd9ba91691619b068f94f = L.circleMarker(
+                [37.77962241866819, -122.42795676566767],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "royalblue", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.806413880495175, "stroke": true, "weight": 1.5}
+            ).addTo(map_0a00bbeee911537a6746cfd27f5a0d1c);
+        
+    
+        var popup_e6aa01588a8f509edda0a246fca5af75 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1d3c52276f9201094808750b4fda3aaa = $(`<div id="html_1d3c52276f9201094808750b4fda3aaa" style="width: 100.0%; height: 100.0%;">     <b>Supervisor District:</b> 5<br>     <b>Median Rent:</b> $2,125.50<br>     <b>Mean Rent:</b> $2,214.16<br>     <b>Listings:</b> 69827     </div>`)[0];
+                popup_e6aa01588a8f509edda0a246fca5af75.setContent(html_1d3c52276f9201094808750b4fda3aaa);
+            
+        
+
+        circle_marker_46ba2a2ee20fd9ba91691619b068f94f.bindPopup(popup_e6aa01588a8f509edda0a246fca5af75)
+        ;
+
+        
+    
+    
+            circle_marker_46ba2a2ee20fd9ba91691619b068f94f.bindTooltip(
+                `<div>
+                     District 5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f52777ad384bb02fe4075818b086d34c = L.circleMarker(
+                [37.75693500297168, -122.41780617552475],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "royalblue", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.829418071936836, "stroke": true, "weight": 1.5}
+            ).addTo(map_0a00bbeee911537a6746cfd27f5a0d1c);
+        
+    
+        var popup_6279a953d19939fbb51887fde1ca9b30 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_cef5d64b01eb0b0c5e865e6ab9129a42 = $(`<div id="html_cef5d64b01eb0b0c5e865e6ab9129a42" style="width: 100.0%; height: 100.0%;">     <b>Supervisor District:</b> 9<br>     <b>Median Rent:</b> $2,125.50<br>     <b>Mean Rent:</b> $2,283.61<br>     <b>Listings:</b> 29027     </div>`)[0];
+                popup_6279a953d19939fbb51887fde1ca9b30.setContent(html_cef5d64b01eb0b0c5e865e6ab9129a42);
+            
+        
+
+        circle_marker_f52777ad384bb02fe4075818b086d34c.bindPopup(popup_6279a953d19939fbb51887fde1ca9b30)
+        ;
+
+        
+    
+    
+            circle_marker_f52777ad384bb02fe4075818b086d34c.bindTooltip(
+                `<div>
+                     District 9
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bba7bfcc39998304e16fc0f8a137d4d1 = L.circleMarker(
+                [37.79395622425342, -122.41279977141286],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "royalblue", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18.0, "stroke": true, "weight": 1.5}
+            ).addTo(map_0a00bbeee911537a6746cfd27f5a0d1c);
+        
+    
+        var popup_d108df1e54f253a811082e76137d7f2a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_354ab575f977a5f405d7bc10f861596e = $(`<div id="html_354ab575f977a5f405d7bc10f861596e" style="width: 100.0%; height: 100.0%;">     <b>Supervisor District:</b> 3<br>     <b>Median Rent:</b> $1,875.50<br>     <b>Mean Rent:</b> $2,093.90<br>     <b>Listings:</b> 102590     </div>`)[0];
+                popup_d108df1e54f253a811082e76137d7f2a.setContent(html_354ab575f977a5f405d7bc10f861596e);
+            
+        
+
+        circle_marker_bba7bfcc39998304e16fc0f8a137d4d1.bindPopup(popup_d108df1e54f253a811082e76137d7f2a)
+        ;
+
+        
+    
+    
+            circle_marker_bba7bfcc39998304e16fc0f8a137d4d1.bindTooltip(
+                `<div>
+                     District 3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            tile_layer_08de54acfa250dd42f85b7bdb1f2ac33.addTo(map_0a00bbeee911537a6746cfd27f5a0d1c);
+        
+</script>
+</html>

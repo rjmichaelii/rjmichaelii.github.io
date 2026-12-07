@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="An exploratory Matplotlib analysis of distributed solar's modest effect on GVEA summer load profiles, created during RJ Michael's 2025 ACEP internship." />
+    <title>Duck Curve Analysis | RJ Michael</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="project-detail-page">
+    <div class="page-shell">
+      <header class="site-header" data-project-header></header>
+      <main id="top">
+        <section class="project-detail-hero">
+          <p class="project-tag">Data Visualization</p>
+          <h1>Distributed Solar Duck Curve Analysis</h1>
+          <p>An exploratory look at how much distributed solar changes summer load profiles in Golden Valley Electric Association’s service area.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="index.html#projects">Back to projects</a>
+            <a class="button button-secondary" href="#chart">Jump to chart</a>
+            <a class="button button-secondary" href="#materials">Jump to slides</a>
+          </div>
+          <p class="repository-note"><strong>Repository:</strong> Private. Code is available upon request.</p>
+        </section>
+        <dl class="project-facts" aria-label="Project details">
+          <div><dt>Timeframe</dt><dd>Summer 2025 · ACEP / GVEA</dd></div>
+          <div><dt>Role</dt><dd>Data Science Intern</dd></div>
+          <div><dt>Focus</dt><dd>Load-shape analysis</dd></div>
+        </dl>
+        <section class="section project-text-section">
+          <h2>Project Goal</h2>
+          <p>My mentor wanted a visual answer to a straightforward question: how much do the distributed solar panels in GVEA’s service area offset the load the utility needs to serve? I explored that question as a side project during my summer internship with the Alaska Center for Energy and Power (ACEP) and GVEA.</p>
+          <p>The goal was to understand the local effect. Learning about the duck curve gave me a starting point, but the useful result was seeing whether that familiar pattern actually appeared in the Fairbanks data.</p>
+        </section>
+        <section class="section" id="chart">
+          <div class="section-heading"><h2>Data &amp; Visualization</h2></div>
+          <div class="detail-layout">
+            <figure class="detail-image">
+              <img src="assets/projects/duck_curve/summer.jpg" alt="Fairbanks summer load chart with profiles labeled 2012 through 2025, showing a modest midday separation below the dashed Base Load reference." />
+              <figcaption>Summer load profiles labeled 2012–2025, plotted against the dashed “Base Load” reference. The largest visible separation occurs around midday.</figcaption>
+            </figure>
+            <div class="detail-copy">
+              <h3>Turning supplied data into a comparison</h3>
+              <p>I was given solar radiation and GVEA load data, learned how to interpret a duck curve, and used Python’s Matplotlib library to plot the summer profiles together. A shared set of axes makes the scale of the solar offset easier to judge against the overall daily load.</p>
+              <p>The horizontal axis shows hour of day and the vertical axis shows load in megawatts. The dashed line is the chart’s reference load profile; the colored lines show the solar-related differences across the labeled years.</p>
+            </div>
+          </div>
+        </section>
+        <section class="section project-text-section">
+          <h2>What the Chart Shows</h2>
+          <p>In the summer profiles I plotted, distributed solar made a modest difference relative to GVEA’s overall load. The curves separate around midday, but the broad daily shape remains similar. The useful finding was the scale of that effect: this visualization did not show a pronounced solar-driven midday dip.</p>
+          <p>This was an exploratory visualization of the supplied data. Its takeaway is specific to these summer profiles; it does not establish the effect in every season or predict what would happen with substantially more solar on the system.</p>
+        </section>
+        <section class="section project-text-section">
+          <h2>Challenge &amp; Lessons Learned</h2>
+          <p>The biggest challenge was understanding what the duck curve meant for GVEA. Learning the concept was only the first step; I also needed to interpret the size of the change in the context of the local utility.</p>
+          <p>The project taught me that a useful visualization can show a small effect. Putting solar generation and utility load on the same scale helped answer my mentor’s question and kept the interpretation grounded in the data.</p>
+        </section>
+        <section class="section project-text-section">
+          <h2>Connection to Distributed Solar Forecasting</h2>
+          <p>This analysis complemented my main internship project: comparing models for next-day distributed solar forecasting. The duck curve provided context for the amount of load solar offsets, while the forecasting work examined how well hourly solar output could be predicted.</p>
+          <p>A useful extension would be to compare additional seasons or clearly labeled solar-growth scenarios using the same visual approach.</p>
+          <div class="hero-actions">
+            <a class="button button-secondary" href="solar-forecasting.html">Explore the forecasting project</a>
+            <a class="button button-secondary" href="https://www.youtube.com/watch?v=cRDK7_8MYE0" target="_blank" rel="noreferrer">Watch my 2025 internship talk</a>
+          </div>
+        </section>
+        <section class="section" id="materials">
+          <div class="section-heading"><h2>Presentation Materials</h2></div>
+          <div class="project-text-section project-text-section-compact">
+            <p>The duck curve analysis is included in my 2025 ACEP final presentation alongside the forecasting and mapping work.</p>
+          </div>
+          <ul class="project-resources">
+            <li>
+              <article class="project-resource">
+                <h3>2025 ACEP Final Presentation</h3>
+                <p>Solar forecasting, duck curve analysis, and solar array mapping.</p>
+                <span class="project-resource-meta">28 slides · PowerPoint · 19.9 MB</span>
+                <p><a class="project-resource-action" href="assets/slides/final_presentation/Data_Science_RJ_Michael-ACEP_Final_Presentation.pptx" download>Download PowerPoint &darr;</a></p>
+                <details class="project-slide-preview" data-slide-preview>
+                  <summary>View slides</summary>
+                  <p><a href="assets/slides/final_presentation/Data_Science_RJ_Michael-ACEP_Final_Presentation.pdf" target="_blank" rel="noopener">Open PDF in a new tab</a></p>
+                  <template>
+                    <iframe src="assets/slides/final_presentation/Data_Science_RJ_Michael-ACEP_Final_Presentation.pdf" title="2025 ACEP Final Presentation slides" loading="lazy"></iframe>
+                  </template>
+                </details>
+              </article>
+            </li>
+          </ul>
+        </section>
+      </main>
+      <footer class="site-footer"><a class="back-to-top" href="#top">Back to top &uarr;</a><p>© <span id="year"></span> RJ Michael II</p></footer>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

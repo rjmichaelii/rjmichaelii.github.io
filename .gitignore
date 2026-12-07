@@ -1,0 +1,10 @@
+.DS_Store
+
+# The website uses WebP copies of the original AI Club gallery photos.
+/assets/projects/ai_club/first_ai_club_meeting/*.[jJ][pP][gG]
+/assets/projects/ai_club/philosophy_conference_cyber_ethics/*.[jJ][pP][gG]
+/assets/projects/ai_club/stem_day/*.[jJ][pP][gG]
+/assets/projects/ai_club/haunted_halloween_fun_night/*.[jJ][pP][gG]
+
+# The public used-car project links to the PDF edition of the slides.
+/assets/projects/grad_classes/neural_network_web_app_final_project.pptx

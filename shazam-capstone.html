@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="RJ Michael's UAA computer science capstone predicting Shazam query activity from song audio." />
+    <title>Audio-Based Prediction of Shazam User Queries | RJ Michael</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="project-detail-page">
+    <div class="page-shell">
+      <header class="site-header" data-project-header></header>
+      <main id="top">
+        <section class="project-detail-hero">
+          <p class="project-tag">Machine Learning Capstone</p>
+          <h1>Audio-Based Prediction of Shazam User Queries</h1>
+          <p>Can a song’s audio tell us when listeners are most likely to look it up on Shazam? Our team compared three models that predicted how query activity changes over a track.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="index.html#projects">Back to projects</a>
+            <a class="button button-secondary" href="#results">Jump to model results</a>
+            <a class="button button-secondary" href="#materials">Jump to materials</a>
+            <a class="button button-secondary" href="https://github.com/rjmichaelii/CSCE-470-Shazam-Query-Capstone-Project" target="_blank" rel="noopener">View repository</a>
+          </div>
+        </section>
+        <dl class="project-facts" aria-label="Project details">
+          <div><dt>Timeframe</dt><dd>Fall 2025 · CSCE 470 Capstone</dd></div>
+          <div><dt>Role</dt><dd>Feature extraction and LSTM modeling</dd></div>
+          <div><dt>Team</dt><dd>Ben Crandall, Blad Mondina, and RJ Michael</dd></div>
+        </dl>
+        <section class="section project-text-section">
+          <h2>Data &amp; Modeling</h2>
+          <p>We paired the Shazam Research Dataset – Offsets with audio from 20 tracks on the 2015 Billboard Year-End chart. For each track, we used the first million queries and grouped them into one-second bins. I led development of the Librosa feature extraction and LSTM notebooks, using audio descriptors such as energy, spectral bandwidth, and mel-frequency cepstral coefficients.</p>
+          <p>We compared a sliding-window XGBoost model, an LSTM, and a Transformer. Each validation run held out one song so we could see how well the models predicted query patterns for a track they had never been trained on.</p>
+        </section>
+        <section class="section" id="results">
+          <div class="section-heading"><h2>Model Results</h2></div>
+          <div class="project-text-section project-text-section-compact">
+            <p>XGBoost had the lowest mean absolute error across the 20 tracks. The LSTM and Transformer captured some changes in query activity, but their performance varied more from song to song. Select either chart to view it full size.</p>
+          </div>
+          <div class="community-carousel results-carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Shazam model results charts">
+            <div class="community-carousel-stage">
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/capstone/shazam-query-predictions.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/capstone/shazam-query-predictions.png" width="1589" height="985" alt="Twenty plots compare observed Shazam query counts with XGBoost, LSTM, and Transformer predictions." loading="lazy" />
+                </a>
+                <figcaption>Predicted and observed query activity for each of the 20 songs.</figcaption>
+              </figure>
+              <figure class="detail-image community-slide" data-carousel-slide>
+                <a href="assets/projects/capstone/shazam-model-correlation.png" target="_blank" rel="noopener">
+                  <img src="assets/projects/capstone/shazam-model-correlation.png" width="755" height="590" alt="Per-song heatmap of correlations between model predictions and observed query activity." loading="lazy" />
+                </a>
+                <figcaption>Correlation by song shows how closely each prediction followed the shape of the observed activity.</figcaption>
+              </figure>
+            </div>
+            <p class="carousel-position" data-carousel-position role="status" hidden></p>
+            <div class="carousel-controls" data-carousel-controls hidden>
+              <button class="carousel-button" type="button" data-carousel-prev aria-label="Previous results chart">&larr;</button>
+              <div class="carousel-dots" role="group" aria-label="Choose a results chart">
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Predicted and observed query activity"></button>
+                <button class="carousel-dot" type="button" data-carousel-dot aria-label="Correlation by song"></button>
+              </div>
+              <button class="carousel-button" type="button" data-carousel-next aria-label="Next results chart">&rarr;</button>
+            </div>
+          </div>
+        </section>
+        <section class="section" id="materials">
+          <div class="section-heading"><h2>Capstone Materials</h2></div>
+          <ul class="project-resources">
+            <li>
+              <article class="project-resource">
+                <h3>Final Presentation</h3>
+                <p>Data preparation, feature extraction, the three models, and their results.</p>
+                <span class="project-resource-meta">17 presented slides · PowerPoint</span>
+                <p><a class="project-resource-action" href="assets/projects/capstone/capstone_final_presentation.pptx" download>Download PowerPoint &darr;</a></p>
+                <details class="project-slide-preview" data-slide-preview>
+                  <summary>View slides</summary>
+                  <p><a href="assets/projects/capstone/capstone_final_presentation.pdf" target="_blank" rel="noopener">Open PDF in a new tab</a></p>
+                  <template>
+                    <iframe src="assets/projects/capstone/capstone_final_presentation.pdf" title="Shazam capstone final presentation" loading="lazy"></iframe>
+                  </template>
+                </details>
+              </article>
+            </li>
+            <li>
+              <article class="project-resource">
+                <h3>Capstone Poster</h3>
+                <p>A one-page overview of the dataset, workflow, and model comparisons.</p>
+                <p><a class="project-resource-action" href="assets/projects/capstone/capstone_poster.pptx" download>Download PowerPoint &darr;</a></p>
+                <details class="project-slide-preview" data-slide-preview>
+                  <summary>View poster</summary>
+                  <p><a href="assets/projects/capstone/capstone_poster.pdf" target="_blank" rel="noopener">Open PDF in a new tab</a></p>
+                  <template>
+                    <iframe src="assets/projects/capstone/capstone_poster.pdf" title="Shazam capstone poster" loading="lazy"></iframe>
+                  </template>
+                </details>
+              </article>
+            </li>
+            <li>
+              <article class="project-resource">
+                <h3>Final Report</h3>
+                <p>System design, validation, limitations, and a breakdown of the team’s contributions.</p>
+                <span class="project-resource-meta">33 pages · PDF</span>
+                <p><a class="project-resource-action" href="assets/projects/capstone/capstone_final_write_up.pdf" download>Download report &darr;</a></p>
+                <details class="project-slide-preview" data-slide-preview>
+                  <summary>View report</summary>
+                  <p><a href="assets/projects/capstone/capstone_final_write_up.pdf" target="_blank" rel="noopener">Open PDF in a new tab</a></p>
+                  <template>
+                    <iframe src="assets/projects/capstone/capstone_final_write_up.pdf" title="Shazam capstone final report" loading="lazy"></iframe>
+                  </template>
+                </details>
+              </article>
+            </li>
+          </ul>
+        </section>
+      </main>
+      <footer class="site-footer"><a class="back-to-top" href="#top">Back to top &uarr;</a><p>© <span id="year"></span> RJ Michael II</p></footer>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
